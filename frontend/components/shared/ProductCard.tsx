@@ -1,41 +1,38 @@
-import React from "react";
-import Image from "next/image";
-import { StaticImageData } from "next/image";
+"use client";
 
-interface types {
-  title: string;
-  price: number;
-  maincategory: string;
-  imageurl?: StaticImageData | any;
-}
+import { useRouter } from "next/navigation";
+import { useCart } from "@/context/CartContext";
+import { toast } from "sonner"; // 1. Import toast
 
-export default function ProductCard({
-  title,
-  price,
-  maincategory,
-  imageurl,
-}: types) {
+export default function ProductCard() {
+  const router = useRouter();
+  const { addToCart } = useCart();
+
+  const wish = {
+    id: "football-hasrat-1",
+    name: "Football for Hasrat",
+    price: 2000,
+  };
+
+  const handleFulfill = () => {
+    // Add to cart logic
+    addToCart(wish);
+
+    // 2. Fire the global toast
+    toast.success(`${wish.name} added to your basket!`, {
+      description: "Redirecting you to checkout...",
+      duration: 2000,
+    });
+
+    // Redirect after a short delay
+    setTimeout(() => {
+      router.push("/checkout");
+    }, 1500);
+  };
+
   return (
-    <>
-      <div className="pb-12 pt-4 font-sans max-w-[350px]  ">
-        <Image
-          src={imageurl}
-          alt={title}
-          width={250}
-          height={270}
-          className="object-cover"
-        />
-        <h6
-          className=" text-white bg-primary text-center px-0.5 py-1 rounded-2xl
-        max-w-45  font-san text-[14px] "
-        >
-          {maincategory}
-        </h6>
-        <h5 className="py-1 font-semibold text-xl">{title}</h5>
-
-        <p className="text-[14px]">Total Price</p>
-        <h3 className="py-1 text-primary font-semibold text-xl">{` PKR ${price}`}</h3>
-      </div>
-    </>
+    <button onClick={handleFulfill} className="...">
+      Fulfill a Wish →
+    </button>
   );
 }

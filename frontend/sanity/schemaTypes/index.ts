@@ -1,6 +1,6 @@
-import { type SchemaTypeDefinition } from "sanity";
-import products from "@/sanity/product";
+import { type SchemaTypeDefinition } from 'sanity'
+import wish from './wish' // Import your wish schema
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [products],
-};
+  types: [wish], // Add it to this array
+}
